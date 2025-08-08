@@ -859,8 +859,8 @@ class V2Manager(BaseManager):
 
     def update_username(self):
         name = self.want.snmp_username
-        if self.want.snmp_username.startswith(tuple("0123456789")) or re.search(r'[^a-zA-Z0-9\s]', self.want.snmp_username):
-            name = re.sub(r'[^a-zA-Z0-9\s]', '_', self.want.snmp_username)
+        if self.want.snmp_username.startswith(tuple("0123456789")) or re.search(r'[^a-zA-Z0-9\s_]', self.want.snmp_username):
+            name = re.sub(r'[^a-zA-Z0-9\s_]', '_', self.want.snmp_username)
             name = "i" + name + "_1"
         return name
 
